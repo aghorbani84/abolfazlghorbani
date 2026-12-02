@@ -135,12 +135,22 @@ describe('rendered portfolio', () => {
     expect(existsSync(join(process.cwd(), 'public/robots.txt'))).toBe(false);
   });
 
-  // A wrangler config flips the Cloudflare Pages Git integration into Workers
-  // mode (`npx wrangler deploy`), which fails for a static Pages site.
-  it('stays Pages-native (no wrangler config, dist as output)', () => {
-    expect(existsSync(join(process.cwd(), 'wrangler.toml'))).toBe(false);
+  // The deployed project is a Worker with static assets, so wrangler must point
+  // at dist/ and the deploy script must run `wrangler deploy` (not pages deploy).
+  it('ships a valid Worker static-assets config', () => {
+    const wrangler = readFileSync(join(process.cwd(), 'wrangler.toml'), 'utf8');
+    expect(wrangler).toContain('name = "abolfazlghorbani"');
+    expect(wrangler).toContain('[assets]');
+    expect(wrangler).toContain('directory = "./dist"');
+    expect(wrangler).not.toContain('main =');
+    // assets-only Workers reject `binding = "ASSETS"` ("Cannot use assets with a
+    // binding in an assets-only Worker") — wrangler --dry-run enforces it.
+    expect(wrangler).not.toContain('binding =');
+
     const pkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'));
-    expect(pkg.scripts.deploy).toContain('wrangler pages deploy dist');
+    expect(pkg.scripts.deploy).toContain('wrangler deploy');
+    expect(pkg.scripts.deploy).not.toContain('pages deploy');
+    expect(pkg.scripts.build).toContain('vite build');
     expect(readFileSync(join(process.cwd(), '.nvmrc'), 'utf8').trim()).toBe('22');
   });
 
@@ -151,6 +161,12 @@ describe('rendered portfolio', () => {
     expect(html).toContain('Velora');
     expect(html).toContain('mailto:abolfazlghorbani369@gmail.com');
     expect(html).toContain('github.com/aghorbani84');
+  });
+
+  it('links the X profile in contact', () => {
+    const link = document.querySelector<HTMLAnchorElement>('.social-grid a[href="https://x.com/sir_abolfazl"]');
+    expect(link).not.toBeNull();
+    expect(link?.textContent).toContain('@sir_abolfazl');
   });
 
   it('opens a project dialog with metadata', () => {

@@ -7,7 +7,7 @@
  * change in the hosting environment — no source edits.
  */
 
-export const DEFAULT_SITE_URL = 'https://abolfazlghorbani.pages.dev';
+export const DEFAULT_SITE_URL = 'https://abolfazlghorbani.abolfazlghorbani-4fc.workers.dev';
 
 /** Trim whitespace and trailing slashes so joins never double up. */
 export function normalizeSiteUrl(input: string | undefined): string {

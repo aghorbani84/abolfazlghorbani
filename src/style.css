@@ -1789,7 +1789,7 @@ html[lang='fa'] .contact-card h2 {
 
 .social-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 10px;
   margin-top: clamp(32px, 4vw, 46px);
 }
