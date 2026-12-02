@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "assets:og": "node scripts/build-og.mjs",
     "deploy": "npm run build && npx wrangler deploy",
-    "check:worker": "npx --yes wrangler@4 deploy --dry-run --outdir .wrangler-dryrun"
+    "check:worker": "npx --yes wrangler@4 deploy --dry-run --outdir .wrangler-dryrun",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.2.8",

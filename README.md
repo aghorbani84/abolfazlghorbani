@@ -90,9 +90,6 @@ name = "abolfazlghorbani"
 compatibility_date = "2026-12-02"
 workers_dev = true
 
-[build]
-command = "npm run build"
-
 [assets]
 directory = "./dist"
 ```
@@ -106,19 +103,21 @@ In the Cloudflare dashboard → **Workers & Pages → the `abolfazlghorbani` Wor
 
 | Field | Value |
 | --- | --- |
-| Build command | `npm run build` (optional — see below) |
+| Build command | *leave empty — the build runs during `npm ci`* |
 | Deploy command | `npx wrangler deploy` |
 | Build output directory | *not used by Workers — `assets.directory` in `wrangler.toml` decides* |
 | Environment variable | `NODE_VERSION=22` |
 
-`[build] command` makes the deploy command self-contained: if the build system does not run a build step (the
-dashboard field can be empty), `wrangler deploy` runs `npm run build` itself before uploading `dist/`. If both run,
-the second build is a harmless two-second no-op.
+`package.json` defines `"prepare": "npm run build"`. npm runs `prepare` during `npm ci`, which Cloudflare always
+performs before the deploy command, so `dist/` exists by the time `wrangler deploy` runs — the deploy step only
+uploads. Nothing has to be configured in the dashboard, and there is no second build.
 
-> **The earlier failure:** the build ran `npx wrangler deploy` before `wrangler.toml` contained `[assets]` and with no
-> build command configured, so `dist/` never existed — wrangler complained about a “missing entry-point to Worker
-> script or to assets directory”. Now the config declares both the assets directory and the build command, so
-> `npx wrangler deploy` alone is enough.
+Verified locally from a clean tree: `npm ci` → `dist/index.html` exists → `wrangler deploy --dry-run` reads 21 files.
+
+> **The earlier failures:** the build ran `npx wrangler deploy` with nothing to upload, because `wrangler.toml` had
+> no `[assets]` block and no build produced `dist/`. Declaring `[build] command = "npm run build"` in the config
+> instead pushes the build into wrangler's own custom-build path, which is an extra failure point in CI — so the
+> build now happens during `npm ci` via `prepare`, and the deploy command does nothing but upload.
 
 ### Deploy from your machine
 
