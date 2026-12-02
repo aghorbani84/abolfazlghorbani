@@ -1,0 +1,2 @@
+# Single-page site: keep deep links working if routes are added later.
+/en/*  /index.html  200

@@ -1,0 +1,29 @@
+{
+  "name": "abolfazl-ghorbani-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Abolfazl Ghorbani's bilingual developer portfolio, built with Three.js and Vite.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "sync:github": "node scripts/sync-github.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "assets:og": "node scripts/build-og.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.2.8",
+    "@fontsource-variable/vazirmatn": "^5.2.8",
+    "three": "^0.181.2"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/three": "^0.181.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^5.1.2"
+  }
+}

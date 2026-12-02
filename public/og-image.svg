@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(940 130) rotate(135) scale(560 460)">
+      <stop stop-color="#b9f572" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#b9f572" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 560) rotate(-45) scale(520 400)">
+      <stop stop-color="#75d7d0" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#75d7d0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#caff88"/>
+      <stop offset="1" stop-color="#7fc75a"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#ffffff" stroke-opacity=".04" fill="none"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#070a09"/>
+  <rect width="1200" height="630" fill="url(#glowA)"/>
+  <rect width="1200" height="630" fill="url(#glowB)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- orbit -->
+  <g opacity=".5" stroke="#b9f572" stroke-opacity=".35">
+    <circle cx="962" cy="315" r="196" stroke-dasharray="3 9"/>
+    <circle cx="962" cy="315" r="132" stroke-opacity=".18"/>
+    <ellipse cx="962" cy="315" rx="236" ry="86" stroke="#75d7d0" stroke-opacity=".3" transform="rotate(-18 962 315)"/>
+  </g>
+  <circle cx="962" cy="315" r="62" fill="#0d1712" stroke="#b9f572" stroke-opacity=".55"/>
+  <text x="962" y="327" fill="#b9f572" font-family="Space Grotesk, Arial, sans-serif" font-size="26" font-weight="600" text-anchor="middle" letter-spacing="-1">AG</text>
+  <circle cx="1148" cy="252" r="7" fill="#b9f572"/>
+  <circle cx="778" cy="384" r="5" fill="#75d7d0"/>
+
+  <!-- brand -->
+  <rect x="76" y="72" width="58" height="58" rx="16" fill="url(#mark)"/>
+  <text x="105" y="111" fill="#08110a" font-family="Space Grotesk, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="-1">AG</text>
+  <text x="152" y="109" fill="#eef3ec" font-family="Space Grotesk, Arial, sans-serif" font-size="21" font-weight="500" letter-spacing="-.4">abolfazl<tspan fill="#b9f572">.dev</tspan></text>
+
+  <!-- headline -->
+  <text x="76" y="240" fill="#97a39b" font-family="Space Grotesk, Arial, sans-serif" font-size="19" letter-spacing="3.4">SOFTWARE DEVELOPER · IRAN</text>
+  <text x="72" y="336" fill="#eef3ec" font-family="Space Grotesk, Arial, sans-serif" font-size="76" font-weight="600" letter-spacing="-3.4">Abolfazl Ghorbani</text>
+  <text x="74" y="400" fill="#b9f572" font-family="Space Grotesk, Arial, sans-serif" font-size="32" font-weight="500" letter-spacing="-1">Fast, secure, local-first software.</text>
+
+  <!-- stack chips -->
+  <g font-family="Space Grotesk, Arial, sans-serif" font-size="16" fill="#c3cec6">
+    <rect x="74" y="442" width="98" height="40" rx="20" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".09"/>
+    <text x="123" y="468" text-anchor="middle">Rust</text>
+    <rect x="186" y="442" width="84" height="40" rx="20" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".09"/>
+    <text x="228" y="468" text-anchor="middle">Go</text>
+    <rect x="284" y="442" width="130" height="40" rx="20" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".09"/>
+    <text x="349" y="468" text-anchor="middle">TypeScript</text>
+    <rect x="428" y="442" width="104" height="40" rx="20" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".09"/>
+    <text x="480" y="468" text-anchor="middle">Kotlin</text>
+    <rect x="546" y="442" width="118" height="40" rx="20" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".09"/>
+    <text x="605" y="468" text-anchor="middle">Three.js</text>
+  </g>
+
+  <!-- footer -->
+  <line x1="74" y1="542" x2="1126" y2="542" stroke="#ffffff" stroke-opacity=".09"/>
+  <text x="74" y="580" fill="#6c7a72" font-family="Space Grotesk, Arial, sans-serif" font-size="16">github.com/aghorbani84</text>
+  <text x="1126" y="580" fill="#6c7a72" font-family="Space Grotesk, Arial, sans-serif" font-size="16" text-anchor="end">44 repositories · 19 live pages</text>
+</svg>

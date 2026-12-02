@@ -1,0 +1,136 @@
+/**
+ * DOM smoke test: boots the real app in jsdom and checks that the rendered
+ * page is complete in both languages.
+ */
+import { beforeAll, afterAll, describe, expect, it, vi } from 'vitest';
+import { repos, profile, featuredRepos } from '../src/data/repos';
+import { copy } from '../src/i18n';
+
+class Observer {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+
+beforeAll(async () => {
+  vi.stubGlobal('IntersectionObserver', Observer);
+  vi.stubGlobal('ResizeObserver', Observer);
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+    }),
+  });
+  HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) {
+    this.open = false;
+  };
+  window.print = () => {};
+  document.body.innerHTML = '<a class="skip-link"></a><div id="app"></div>';
+  await import('../src/main');
+});
+
+afterAll(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('rendered portfolio', () => {
+  it('renders the Persian layout by default', () => {
+    expect(document.documentElement.lang).toBe('fa');
+    expect(document.documentElement.dir).toBe('rtl');
+    expect(document.querySelectorAll('main section').length).toBe(6);
+    expect(document.querySelector('h1')?.textContent).toContain(profile.name.fa);
+  });
+
+  it('shows every repository in the archive', () => {
+    expect(document.querySelectorAll('.repo-row').length).toBe(12);
+    expect(document.querySelector('#repo-count')?.textContent).toBe('۴۴ مخزن / ۴۴');
+  });
+
+  it('renders all eight featured projects with working detail buttons', () => {
+    const cards = document.querySelectorAll('.featured-card');
+    expect(cards.length).toBe(featuredRepos.length);
+    const button = cards[0].querySelector<HTMLElement>('[data-detail]')!;
+    expect(button.dataset.detail).toBe(featuredRepos[0].name);
+  });
+
+  it('filters the archive by category', () => {
+    const chip = document.querySelector<HTMLButtonElement>('[data-category="mobile"]')!;
+    chip.click();
+    const rows = [...document.querySelectorAll('.repo-row')];
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.length).toBeLessThan(repos.length);
+    expect(document.querySelector('#repo-count')?.textContent).toContain(
+      new Intl.NumberFormat('fa-IR').format(rows.length),
+    );
+    document.querySelector<HTMLButtonElement>('[data-category="all"]')!.click();
+  });
+
+  it('searches the archive by technology', () => {
+    const input = document.querySelector<HTMLInputElement>('#repo-search')!;
+    input.value = 'rust';
+    input.dispatchEvent(new Event('input'));
+    const rows = [...document.querySelectorAll('.repo-row')];
+    expect(rows.length).toBeGreaterThan(3);
+    const rustCount = rows.length;
+    input.value = 'zzzz-not-a-repo';
+    input.dispatchEvent(new Event('input'));
+    expect(document.querySelector('.empty-state')).not.toBeNull();
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    expect(document.querySelectorAll('.repo-row').length).toBe(12);
+    expect(rustCount).toBeLessThan(repos.length);
+  });
+
+  it('switches to English and back without losing content', () => {
+    document.querySelector<HTMLButtonElement>('#language-toggle')!.click();
+    expect(document.documentElement.lang).toBe('en');
+    expect(document.documentElement.dir).toBe('ltr');
+    expect(document.querySelector('h1')?.textContent).toContain(profile.name.en);
+    expect(document.querySelectorAll('.featured-card').length).toBe(featuredRepos.length);
+
+    document.querySelector<HTMLButtonElement>('#language-toggle')!.click();
+    expect(document.documentElement.lang).toBe('fa');
+  });
+
+  it('keeps the catalogue and the copy in sync', () => {
+    expect(repos.length).toBe(44);
+    expect(profile.repoCount).toBe(44);
+    expect(profile.originalCount).toBe(42);
+    expect(profile.liveCount).toBe(19);
+    expect(new Set(repos.map((repo) => repo.name)).size).toBe(44);
+    for (const repo of repos) {
+      expect(repo.fa.length, repo.name).toBeGreaterThan(20);
+      expect(repo.en.length, repo.name).toBeGreaterThan(20);
+      expect(repo.url).toMatch(/^https:\/\/github\.com\/aghorbani84\//);
+    }
+    for (const locale of ['fa', 'en'] as const) {
+      expect(copy[locale].hero.titleB.length).toBeGreaterThan(5);
+    }
+  });
+
+  it('opens a project dialog with metadata', () => {
+    const button = document.querySelector<HTMLElement>('[data-detail="Chapar"]')!;
+    button.click();
+    const dialog = document.querySelector<HTMLDialogElement>('#project-dialog')!;
+    expect(dialog.open).toBe(true);
+    expect(dialog.textContent).toContain('Chapar');
+    expect(dialog.querySelectorAll('.stack-list span').length).toBeGreaterThan(2);
+  });
+});
