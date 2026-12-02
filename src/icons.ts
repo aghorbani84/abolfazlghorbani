@@ -33,7 +33,15 @@ const paths: Record<string, string> = {
   git: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 6h5A3.5 3.5 0 0 1 17 9.5V15.5M6 8.5v7a2 2 0 0 0 2 2h7.5"/>',
 };
 
+// Brand marks that must be solid shapes rather than line icons.
+const filled: Record<string, string> = {
+  x: '<path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>',
+};
+
 export function icon(name: keyof typeof paths | string, className = ''): string {
+  if (filled[name]) {
+    return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${filled[name]}</svg>`;
+  }
   return `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] ?? paths.code}</svg>`;
 }
 

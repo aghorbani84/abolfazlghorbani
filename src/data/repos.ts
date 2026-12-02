@@ -591,6 +591,7 @@ export const profile = {
   github: 'https://github.com/aghorbani84',
   email: 'abolfazlghorbani369@gmail.com',
   telegram: 'https://t.me/aghorbani_84',
+  x: 'https://x.com/sir_abolfazl',
   youtube: 'https://www.youtube.com/@abolfazl_ghorbani',
   location: { fa: 'ایران', en: 'Iran' },
   joined: '2023-07-20',

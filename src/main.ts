@@ -335,6 +335,7 @@ function renderContact(): string {
           </div>
           <div class="social-grid">
             <a href="${profile.github}" ${externalAttrs}>${icon('github')}<span><small>GitHub</small><b>@aghorbani84</b></span>${icon('arrowUp')}</a>
+            <a href="${profile.x}" ${externalAttrs}>${icon('x')}<span><small>${t().contact.x}</small><b>@sir_abolfazl</b></span>${icon('arrowUp')}</a>
             <a href="${profile.telegram}" ${externalAttrs}>${icon('telegram')}<span><small>${t().contact.telegram}</small><b>@aghorbani_84</b></span>${icon('arrowUp')}</a>
             <a href="${profile.youtube}" ${externalAttrs}>${icon('youtube')}<span><small>${t().contact.youtube}</small><b>Abolfazl Ghorbani</b></span>${icon('arrowUp')}</a>
             <div>${icon('pin')}<span><small>${t().contact.location}</small><b id="local-time">--:--</b></span>${icon('clock')}</div>

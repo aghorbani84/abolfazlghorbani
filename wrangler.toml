@@ -1,0 +1,10 @@
+# Cloudflare Worker with static assets — this is what the deployed project
+# (abolfazlghorbani.abolfazlghorbani-4fc.workers.dev) actually runs.
+# `npx wrangler deploy` uploads dist/ as static assets; `_headers` and
+# `_redirects` inside dist/ are parsed by Workers automatically.
+name = "abolfazlghorbani"
+compatibility_date = "2026-12-02"
+workers_dev = true
+
+[assets]
+directory = "./dist"

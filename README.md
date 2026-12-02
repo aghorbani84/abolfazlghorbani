@@ -29,6 +29,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check + production build in dist/
 npm run preview    # serve dist/ on 0.0.0.0
+npm run check:worker  # wrangler deploy --dry-run: validates wrangler.toml offline
 ```
 
 ## Project layout
@@ -40,8 +41,10 @@ src/scene.ts             # Three.js hero scene (dispose-safe, visibility-aware)
 src/i18n.ts              # all Persian and English copy in one typed object
 src/data/repos.ts        # curated catalogue of all 44 repositories
 src/icons.ts             # inline SVG icon set + language colours
+site.config.ts           # public URL (SITE_URL) + sitemap/robots builders
 src/style.css            # design tokens, layout, responsive rules, print
-public/                  # favicon, social image, manifest, sitemap, robots, headers
+public/                  # favicon, social image, manifest, headers, redirects
+                         # (sitemap.xml and robots.txt are generated at build time)
 scripts/sync-github.mjs  # audit the catalogue against the GitHub API
 ```
 
@@ -77,70 +80,76 @@ GITHUB_TOKEN=… npm run sync:github -- --write   # also write src/data/github-s
 
 The audit prints any repository that exists on GitHub but is missing from the catalogue, and any catalogue entry that has disappeared upstream. It exits non-zero when there is drift, so it can run as a scheduled check.
 
-## Deploying to Cloudflare Pages
+## Deployment (Cloudflare Workers, static assets)
 
-### Option A — Git integration (recommended)
+The site is deployed as a **Worker with static assets**, which is what
+`abolfazlghorbani.abolfazlghorbani-4fc.workers.dev` serves. `wrangler.toml` declares it:
 
-1. Push this repository to GitHub.
-2. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**.
-3. Pick the repository and use:
-   - **Framework preset:** None (or Vite)
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Deploy command:** leave **empty** (Pages uploads `dist/` itself)
-   - **Node version:** 22 or newer (`NODE_VERSION=22` in environment variables)
-4. Deploy. `public/_headers` is copied into `dist/` and applied automatically, enabling HSTS, a strict CSP and immutable asset caching.
+```toml
+name = "abolfazlghorbani"
+compatibility_date = "2026-12-02"
+workers_dev = true
 
-> **Why there is no `wrangler.toml`:** for a Pages project built from Git, Cloudflare runs the build command and
-> uploads the output directory — a Wrangler config is not needed and actively confuses the integration. If a
-> `wrangler.toml` is present, Cloudflare may switch to Workers mode and run `npx wrangler deploy`, which fails with
-> `Missing entry-point to Worker script or to assets directory` because this is a static Pages site.
+[assets]
+directory = "./dist"
+```
 
-#### Troubleshooting: “Executing user deploy command: npx wrangler deploy”
+There is no Worker script — Workers serves `dist/` directly and parses the `_headers` and `_redirects` files inside
+it, exactly like Pages did. That gives HSTS, a strict CSP, immutable asset caching and the `/en/*` fallback.
 
-That error means the project's **Deploy command** field is set (Cloudflare only uses it for Workers) and the build
-command did not run. Fix it in **Workers & Pages → your project → Settings → Build**:
+### Git integration (what this repo uses)
+
+In the Cloudflare dashboard → **Workers & Pages → the `abolfazlghorbani` Worker → Settings → Build**:
 
 | Field | Value |
 | --- | --- |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Deploy command | *(clear the field — empty)* |
+| Deploy command | `npx wrangler deploy` |
+| Build output directory | *not used by Workers — `assets.directory` in `wrangler.toml` decides* |
 | Environment variable | `NODE_VERSION=22` |
 
-Then **Deployments → Retry deployment**. If the UI insists on a deploy command, use
-`npx wrangler pages deploy dist` instead — it requires the build above to have produced `dist/`.
+Cloudflare runs the build, then `wrangler deploy`, which uploads `dist/` as defined by `[assets]`.
 
-### Option B — direct upload from your machine
+> **The earlier failure:** the build ran `npx wrangler deploy` before `wrangler.toml` contained `[assets]`, and no
+> build command was configured, so `dist/` did not exist. Wrangler then complained about a “missing entry-point to
+> Worker script or to assets directory”. Both are fixed now: keep `npm run build` as the build command and
+> `npx wrangler deploy` as the deploy command.
+
+### Deploy from your machine
 
 ```bash
-npm run deploy   # builds, then: npx wrangler pages deploy dist --project-name abolfazlghorbani
+npm run deploy     # npm run build && npx wrangler deploy
 ```
 
-Change `--project-name` if your Pages project uses another name (that name decides the `.pages.dev` subdomain).
-Pass `--branch=main` to publish a production deployment rather than a preview one.
-
-### Option C — Workers with static assets instead of Pages
-
-If you would rather host this as a Worker, add a `wrangler.toml` like this and keep the build command `npm run build` —
-`npx wrangler deploy` then uploads `dist/` as static assets:
-
-```toml
-name = "abolfazlghorbani"
-compatibility_date = "2026-12-01"
-
-[assets]
-directory = "./dist"
-not_found_handling = "404-page"
-```
+Requires `wrangler login` once (or `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` in the environment). Add
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as GitHub repository secrets to let the Actions workflow publish
+on every push to `main`.
 
 ### Custom domain
 
-Add `abolfazlghorbani.dev` (or any domain) under **Custom domains**; Cloudflare provisions the certificate. Update the canonical URL, `og:url`, `og:image`, `robots.txt` and `sitemap.xml` if the final domain differs from `abolfazlghorbani.pages.dev`.
+The public URL lives in **one place**: `SITE_URL`, consumed by `site.config.ts` (default:
+`https://abolfazlghorbani.abolfazlghorbani-4fc.workers.dev`).
 
-### GitHub Pages (alternative)
+1. Worker → **Settings → Domains & Routes → Add → Custom domain** (`abolfazlghorbani.dev`, `www.…`, …). Cloudflare
+   creates the DNS record and certificate when the zone is on your account.
+2. Add `SITE_URL=https://your-domain.dev` to **Settings → Variables and Secrets** (build-time).
+3. *Retry deployment* — canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD `Person.url`, `sitemap.xml` and
+   `robots.txt` are all rebuilt from that single value.
 
-The build is a plain static bundle with `base: '/'`. For project pages served from `/<repo>/`, set `base: '/<repo>/'` in `vite.config.ts` and publish `dist/` with an Actions workflow; `_headers` is ignored by GitHub Pages.
+Preview locally without editing anything:
+
+```bash
+SITE_URL=https://your-domain.dev npm run build
+```
+
+or copy `.env.example` to `.env` and edit it.
+
+### Alternative hosts
+
+- **Cloudflare Pages:** works too — delete `wrangler.toml`, set build command `npm run build` and output directory
+  `dist`, and leave the deploy command empty.
+- **GitHub Pages:** the build is a plain static bundle with `base: '/'`. For project pages served from `/<repo>/`,
+  set `base` accordingly and publish `dist/`; `_headers` is ignored there.
 
 ## Accessibility & performance notes
 
