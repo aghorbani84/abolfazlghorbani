@@ -143,8 +143,9 @@ describe('rendered portfolio', () => {
     expect(wrangler).toContain('[assets]');
     expect(wrangler).toContain('directory = "./dist"');
     // Workers Builds may run no build command at all, so wrangler must build.
-    expect(wrangler).toContain('[build]');
-    expect(wrangler).toContain('command = "npm run build"');
+    // The build must run during `npm ci` (Workers Builds installs deps, then
+    // only runs the deploy command), not inside wrangler.
+    expect(wrangler).not.toContain('[build]');
     expect(wrangler).not.toContain('main =');
     // assets-only Workers reject `binding = "ASSETS"` ("Cannot use assets with a
     // binding in an assets-only Worker") — wrangler --dry-run enforces it.
@@ -154,6 +155,7 @@ describe('rendered portfolio', () => {
     expect(pkg.scripts.deploy).toContain('wrangler deploy');
     expect(pkg.scripts.deploy).not.toContain('pages deploy');
     expect(pkg.scripts.build).toContain('vite build');
+    expect(pkg.scripts.prepare).toBe('npm run build');
     expect(readFileSync(join(process.cwd(), '.nvmrc'), 'utf8').trim()).toBe('22');
   });
 

@@ -2,14 +2,11 @@
 # (abolfazlghorbani.abolfazlghorbani-4fc.workers.dev) actually runs.
 # `npx wrangler deploy` uploads dist/ as static assets; `_headers` and
 # `_redirects` inside dist/ are parsed by Workers automatically.
+# dist/ is produced by the `prepare` npm script, which runs during `npm ci` —
+# so the deploy command only has to upload, never build.
 name = "abolfazlghorbani"
 compatibility_date = "2026-12-02"
 workers_dev = true
-
-[build]
-# Without this, `npx wrangler deploy` assumes dist/ already exists. Workers Builds
-# may not run a build command at all, so wrangler builds the assets itself.
-command = "npm run build"
 
 [assets]
 directory = "./dist"
