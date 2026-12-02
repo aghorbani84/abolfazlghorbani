@@ -155,7 +155,11 @@ describe('rendered portfolio', () => {
     expect(pkg.scripts.deploy).toContain('wrangler deploy');
     expect(pkg.scripts.deploy).not.toContain('pages deploy');
     expect(pkg.scripts.build).toContain('vite build');
-    expect(pkg.scripts.prepare).toBe('npm run build');
+    // prepare must not depend on tsc: Cloudflare's install step runs it, and a
+    // type-check failure there would block deployment of an otherwise valid site.
+    expect(pkg.scripts.prepare).toBe('vite build');
+    expect(pkg.scripts.typecheck).toBe('tsc --noEmit');
+    expect(pkg.scripts.build).toContain('npm run typecheck');
     expect(readFileSync(join(process.cwd(), '.nvmrc'), 'utf8').trim()).toBe('22');
   });
 
