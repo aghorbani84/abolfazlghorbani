@@ -1,0 +1,19 @@
+{
+  "name": "Abolfazl Ghorbani — Portfolio",
+  "short_name": "abolfazl.dev",
+  "description": "Bilingual résumé and project archive of Abolfazl Ghorbani, software developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070a09",
+  "theme_color": "#070a09",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
