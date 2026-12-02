@@ -142,6 +142,9 @@ describe('rendered portfolio', () => {
     expect(wrangler).toContain('name = "abolfazlghorbani"');
     expect(wrangler).toContain('[assets]');
     expect(wrangler).toContain('directory = "./dist"');
+    // Workers Builds may run no build command at all, so wrangler must build.
+    expect(wrangler).toContain('[build]');
+    expect(wrangler).toContain('command = "npm run build"');
     expect(wrangler).not.toContain('main =');
     // assets-only Workers reject `binding = "ASSETS"` ("Cannot use assets with a
     // binding in an assets-only Worker") — wrangler --dry-run enforces it.
