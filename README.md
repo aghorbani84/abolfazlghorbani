@@ -20,6 +20,8 @@ Bilingual (Persian / English) portfolio and full GitHub archive for **Abolfazl G
 
 No UI framework, no CSS framework, no analytics. The production bundle is roughly a small application shell plus a lazily chunked Three.js payload.
 
+Requires **Node.js 22+** (jsdom, used by the test suite, relies on the Node 22 Web Streams implementation).
+
 ## Development
 
 ```bash
@@ -85,7 +87,7 @@ The audit prints any repository that exists on GitHub but is missing from the ca
    - **Framework preset:** None (or Vite)
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
-   - **Node version:** 20 or newer (`NODE_VERSION=20` in environment variables)
+   - **Node version:** 22 or newer (`NODE_VERSION=22` in environment variables)
 4. Deploy. `public/_headers` is copied into `dist/` and applied automatically, enabling HSTS, a strict CSP and immutable asset caching.
 
 ### Option B — direct upload
