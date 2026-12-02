@@ -6,15 +6,16 @@
   "description": "Abolfazl Ghorbani's bilingual developer portfolio, built with Three.js and Vite.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run typecheck && vite build",
+    "typecheck": "tsc --noEmit",
+    "prepare": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "sync:github": "node scripts/sync-github.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "assets:og": "node scripts/build-og.mjs",
-    "deploy": "npm run build && npx wrangler deploy",
     "check:worker": "npx --yes wrangler@4 deploy --dry-run --outdir .wrangler-dryrun",
-    "prepare": "npm run build"
+    "deploy": "npm run build && npx wrangler deploy",
+    "assets:og": "node scripts/build-og.mjs",
+    "sync:github": "node scripts/sync-github.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.2.8",

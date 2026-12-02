@@ -108,9 +108,13 @@ In the Cloudflare dashboard → **Workers & Pages → the `abolfazlghorbani` Wor
 | Build output directory | *not used by Workers — `assets.directory` in `wrangler.toml` decides* |
 | Environment variable | `NODE_VERSION=22` |
 
-`package.json` defines `"prepare": "npm run build"`. npm runs `prepare` during `npm ci`, which Cloudflare always
+`package.json` defines `"prepare": "vite build"`. npm runs `prepare` during `npm ci`, which Cloudflare always
 performs before the deploy command, so `dist/` exists by the time `wrangler deploy` runs — the deploy step only
 uploads. Nothing has to be configured in the dashboard, and there is no second build.
+
+`prepare` deliberately calls Vite directly rather than `npm run build`: type checking stays in `npm run build` /
+`npm run typecheck` (run by CI and before local commits), so a TypeScript-only problem can never block a deployment
+of a site that Vite can produce perfectly well.
 
 Verified locally from a clean tree: `npm ci` → `dist/index.html` exists → `wrangler deploy --dry-run` reads 21 files.
 
