@@ -90,6 +90,9 @@ name = "abolfazlghorbani"
 compatibility_date = "2026-12-02"
 workers_dev = true
 
+[build]
+command = "npm run build"
+
 [assets]
 directory = "./dist"
 ```
@@ -103,17 +106,19 @@ In the Cloudflare dashboard → **Workers & Pages → the `abolfazlghorbani` Wor
 
 | Field | Value |
 | --- | --- |
-| Build command | `npm run build` |
+| Build command | `npm run build` (optional — see below) |
 | Deploy command | `npx wrangler deploy` |
 | Build output directory | *not used by Workers — `assets.directory` in `wrangler.toml` decides* |
 | Environment variable | `NODE_VERSION=22` |
 
-Cloudflare runs the build, then `wrangler deploy`, which uploads `dist/` as defined by `[assets]`.
+`[build] command` makes the deploy command self-contained: if the build system does not run a build step (the
+dashboard field can be empty), `wrangler deploy` runs `npm run build` itself before uploading `dist/`. If both run,
+the second build is a harmless two-second no-op.
 
-> **The earlier failure:** the build ran `npx wrangler deploy` before `wrangler.toml` contained `[assets]`, and no
-> build command was configured, so `dist/` did not exist. Wrangler then complained about a “missing entry-point to
-> Worker script or to assets directory”. Both are fixed now: keep `npm run build` as the build command and
-> `npx wrangler deploy` as the deploy command.
+> **The earlier failure:** the build ran `npx wrangler deploy` before `wrangler.toml` contained `[assets]` and with no
+> build command configured, so `dist/` never existed — wrangler complained about a “missing entry-point to Worker
+> script or to assets directory”. Now the config declares both the assets directory and the build command, so
+> `npx wrangler deploy` alone is enough.
 
 ### Deploy from your machine
 
