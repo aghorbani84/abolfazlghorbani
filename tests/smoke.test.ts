@@ -127,6 +127,14 @@ describe('rendered portfolio', () => {
     }
   });
 
+  it('keeps the public URL in one place', () => {
+    const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+    expect(html).not.toContain('abolfazlghorbani.pages.dev');
+    expect(html).toContain('%SITE_URL%');
+    expect(existsSync(join(process.cwd(), 'public/sitemap.xml'))).toBe(false);
+    expect(existsSync(join(process.cwd(), 'public/robots.txt'))).toBe(false);
+  });
+
   // A wrangler config flips the Cloudflare Pages Git integration into Workers
   // mode (`npx wrangler deploy`), which fails for a static Pages site.
   it('stays Pages-native (no wrangler config, dist as output)', () => {

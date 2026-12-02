@@ -40,8 +40,10 @@ src/scene.ts             # Three.js hero scene (dispose-safe, visibility-aware)
 src/i18n.ts              # all Persian and English copy in one typed object
 src/data/repos.ts        # curated catalogue of all 44 repositories
 src/icons.ts             # inline SVG icon set + language colours
+site.config.ts           # public URL (SITE_URL) + sitemap/robots builders
 src/style.css            # design tokens, layout, responsive rules, print
-public/                  # favicon, social image, manifest, sitemap, robots, headers
+public/                  # favicon, social image, manifest, headers, redirects
+                         # (sitemap.xml and robots.txt are generated at build time)
 scripts/sync-github.mjs  # audit the catalogue against the GitHub API
 ```
 
@@ -136,7 +138,19 @@ not_found_handling = "404-page"
 
 ### Custom domain
 
-Add `abolfazlghorbani.dev` (or any domain) under **Custom domains**; Cloudflare provisions the certificate. Update the canonical URL, `og:url`, `og:image`, `robots.txt` and `sitemap.xml` if the final domain differs from `abolfazlghorbani.pages.dev`.
+The public URL lives in **one place**: the `SITE_URL` environment variable, consumed by `site.config.ts`.
+
+1. Cloudflare dashboard → your Pages project → **Custom domains → Set up a custom domain** (`abolfazlghorbani.dev`, `www.…`, …). Cloudflare creates the DNS record and certificate.
+2. Add `SITE_URL=https://your-domain.dev` to **Settings → Environment variables** (Production, and Preview if you want correct preview canonicals).
+3. *Retry deployment* — the canonical link, `og:url`, `og:image`, `twitter:image`, the JSON-LD `Person.url`, `sitemap.xml` and `robots.txt` are all rebuilt from that value. No source edits, no duplicated strings.
+
+Locally you can preview the switch without touching the repo:
+
+```bash
+SITE_URL=https://your-domain.dev npm run build
+```
+
+or copy `.env.example` to `.env` and edit it. The default stays `https://abolfazlghorbani.pages.dev`, defined once in `site.config.ts`.
 
 ### GitHub Pages (alternative)
 
