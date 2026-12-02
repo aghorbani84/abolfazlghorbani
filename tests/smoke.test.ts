@@ -2,6 +2,8 @@
  * DOM smoke test: boots the real app in jsdom and checks that the rendered
  * page is complete in both languages.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { beforeAll, afterAll, describe, expect, it, vi } from 'vitest';
 import { repos, profile, featuredRepos } from '../src/data/repos';
 import { copy } from '../src/i18n';
@@ -123,6 +125,15 @@ describe('rendered portfolio', () => {
     for (const locale of ['fa', 'en'] as const) {
       expect(copy[locale].hero.titleB.length).toBeGreaterThan(5);
     }
+  });
+
+  it('ships a readable fallback for visitors without JavaScript', () => {
+    const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+    expect(html).toContain('<noscript>');
+    expect(html).toContain('Chapar');
+    expect(html).toContain('Velora');
+    expect(html).toContain('mailto:abolfazlghorbani369@gmail.com');
+    expect(html).toContain('github.com/aghorbani84');
   });
 
   it('opens a project dialog with metadata', () => {
