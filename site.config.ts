@@ -2,7 +2,7 @@
  * Single source of truth for the site's public URL.
  *
  * The build reads `SITE_URL` (environment variable) and falls back to the
- * Cloudflare Pages default. Every absolute URL in the HTML shell, sitemap and
+ * deployed Worker's workers.dev default. Every absolute URL in the HTML shell, sitemap and
  * robots file is derived from it, so moving to a custom domain is a one-line
  * change in the hosting environment — no source edits.
  */

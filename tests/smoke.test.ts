@@ -163,6 +163,14 @@ describe('rendered portfolio', () => {
     expect(readFileSync(join(process.cwd(), '.nvmrc'), 'utf8').trim()).toBe('22');
   });
 
+  it('deploys the Worker from CI (no Pages commands left)', () => {
+    const workflow = readFileSync(join(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
+    expect(workflow).not.toContain('pages deploy');
+    expect(workflow).toContain('cloudflare/wrangler-action@v3');
+    expect(workflow).toContain('command: deploy');
+    expect(workflow).toContain('npm run check:worker');
+  });
+
   it('ships a readable fallback for visitors without JavaScript', () => {
     const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
     expect(html).toContain('<noscript>');
