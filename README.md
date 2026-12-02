@@ -94,8 +94,11 @@ The audit prints any repository that exists on GitHub but is missing from the ca
 
 ```bash
 npm run build
-npx wrangler pages deploy dist --project-name abolfazlghorbani
+npm run deploy          # npx wrangler pages deploy, config from wrangler.toml
 ```
+
+`wrangler.toml` pins the Pages project name (`abolfazlghorbani`) and the build output directory (`dist`), so the
+deploy command needs no flags. Rename the project there if you prefer a different `.pages.dev` subdomain.
 
 ### Custom domain
 
@@ -112,6 +115,7 @@ The build is a plain static bundle with `base: '/'`. For project pages served fr
 - The WebGL canvas is `aria-hidden`; if WebGL is unavailable the layout degrades to the CSS-only background.
 - Fonts are self-hosted and subset by Fontsource; Three.js is split into its own chunk.
 - `prefers-reduced-motion` disables the scene animation, marquee, reveal transitions and counters.
+- Without JavaScript the site still renders a static `<noscript>` résumé with the featured projects and contact links, so the page is never blank for crawlers or no-JS visitors.
 
 ## License
 

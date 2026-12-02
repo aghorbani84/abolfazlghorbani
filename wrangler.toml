@@ -1,0 +1,6 @@
+# Cloudflare Pages project configuration.
+# `npm run deploy` (or `npx wrangler pages deploy`) reads the name and output
+# directory from this file, so no flags are required.
+name = "abolfazlghorbani"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
