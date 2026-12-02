@@ -2,7 +2,7 @@
  * DOM smoke test: boots the real app in jsdom and checks that the rendered
  * page is complete in both languages.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, afterAll, describe, expect, it, vi } from 'vitest';
 import { repos, profile, featuredRepos } from '../src/data/repos';
@@ -125,6 +125,15 @@ describe('rendered portfolio', () => {
     for (const locale of ['fa', 'en'] as const) {
       expect(copy[locale].hero.titleB.length).toBeGreaterThan(5);
     }
+  });
+
+  // A wrangler config flips the Cloudflare Pages Git integration into Workers
+  // mode (`npx wrangler deploy`), which fails for a static Pages site.
+  it('stays Pages-native (no wrangler config, dist as output)', () => {
+    expect(existsSync(join(process.cwd(), 'wrangler.toml'))).toBe(false);
+    const pkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'));
+    expect(pkg.scripts.deploy).toContain('wrangler pages deploy dist');
+    expect(readFileSync(join(process.cwd(), '.nvmrc'), 'utf8').trim()).toBe('22');
   });
 
   it('ships a readable fallback for visitors without JavaScript', () => {

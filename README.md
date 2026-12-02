@@ -87,18 +87,52 @@ The audit prints any repository that exists on GitHub but is missing from the ca
    - **Framework preset:** None (or Vite)
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
+   - **Deploy command:** leave **empty** (Pages uploads `dist/` itself)
    - **Node version:** 22 or newer (`NODE_VERSION=22` in environment variables)
 4. Deploy. `public/_headers` is copied into `dist/` and applied automatically, enabling HSTS, a strict CSP and immutable asset caching.
 
-### Option B — direct upload
+> **Why there is no `wrangler.toml`:** for a Pages project built from Git, Cloudflare runs the build command and
+> uploads the output directory — a Wrangler config is not needed and actively confuses the integration. If a
+> `wrangler.toml` is present, Cloudflare may switch to Workers mode and run `npx wrangler deploy`, which fails with
+> `Missing entry-point to Worker script or to assets directory` because this is a static Pages site.
+
+#### Troubleshooting: “Executing user deploy command: npx wrangler deploy”
+
+That error means the project's **Deploy command** field is set (Cloudflare only uses it for Workers) and the build
+command did not run. Fix it in **Workers & Pages → your project → Settings → Build**:
+
+| Field | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Deploy command | *(clear the field — empty)* |
+| Environment variable | `NODE_VERSION=22` |
+
+Then **Deployments → Retry deployment**. If the UI insists on a deploy command, use
+`npx wrangler pages deploy dist` instead — it requires the build above to have produced `dist/`.
+
+### Option B — direct upload from your machine
 
 ```bash
-npm run build
-npm run deploy          # npx wrangler pages deploy, config from wrangler.toml
+npm run deploy   # builds, then: npx wrangler pages deploy dist --project-name abolfazlghorbani
 ```
 
-`wrangler.toml` pins the Pages project name (`abolfazlghorbani`) and the build output directory (`dist`), so the
-deploy command needs no flags. Rename the project there if you prefer a different `.pages.dev` subdomain.
+Change `--project-name` if your Pages project uses another name (that name decides the `.pages.dev` subdomain).
+Pass `--branch=main` to publish a production deployment rather than a preview one.
+
+### Option C — Workers with static assets instead of Pages
+
+If you would rather host this as a Worker, add a `wrangler.toml` like this and keep the build command `npm run build` —
+`npx wrangler deploy` then uploads `dist/` as static assets:
+
+```toml
+name = "abolfazlghorbani"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
+```
 
 ### Custom domain
 
