@@ -1,6 +1,6 @@
 # abolfazlghorbani.dev
 
-Bilingual (Persian / English) portfolio and full GitHub archive for **Abolfazl Ghorbani** — built with TypeScript, Vite and Three.js, and ready to deploy on **Cloudflare Pages**.
+Bilingual (Persian / English) portfolio and full GitHub archive for **Abolfazl Ghorbani** — built with TypeScript, Vite and Three.js, and deployed as a **Cloudflare Worker with static assets**.
 
 - Persian is the default language (`dir="rtl"`), English is one click away, and the choice is remembered in `localStorage`.
 - Every one of the 44 public repositories is catalogued, searchable and filterable — nothing is hidden behind a "showcase" shortcut.
@@ -16,7 +16,7 @@ Bilingual (Persian / English) portfolio and full GitHub archive for **Abolfazl G
 | 3D | Three.js (WebGL, no post-processing) |
 | Type | Vazirmatn (Persian), Space Grotesk (Latin), both self-hosted via Fontsource |
 | Styling | Hand-written CSS — custom properties, logical properties for RTL, container-free fluid layout |
-| Hosting | Cloudflare Pages (static, no functions required) |
+| Hosting | Cloudflare Workers (static assets, `wrangler.toml`) |
 
 No UI framework, no CSS framework, no analytics. The production bundle is roughly a small application shell plus a lazily chunked Three.js payload.
 
