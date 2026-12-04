@@ -166,7 +166,13 @@ describe('rendered portfolio', () => {
   it('deploys the Worker from CI (no Pages commands left)', () => {
     const workflow = readFileSync(join(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
     expect(workflow).not.toContain('pages deploy');
-    expect(workflow).toContain('cloudflare/wrangler-action@v3');
+    const actionRefs = [...workflow.matchAll(/^\s+uses:\s+([^\s#]+)(?:\s+#.*)?$/gm)].map((match) => match[1]);
+    expect(actionRefs.length).toBeGreaterThan(0);
+    for (const ref of actionRefs) {
+      expect(ref, `Action must use a full immutable SHA: ${ref}`).toMatch(/^[\w.-]+\/[\w.-]+@[0-9a-f]{40}$/);
+    }
+    expect(actionRefs.some((ref) => ref.startsWith('cloudflare/wrangler-action@'))).toBe(true);
+    expect(workflow).not.toContain('secrets.GITHUB_TOKEN');
     expect(workflow).toContain('command: deploy');
     expect(workflow).toContain('npm run check:worker');
   });
