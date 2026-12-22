@@ -124,7 +124,17 @@ export const repos: Repo[] = [
     topics: ['github-profile', 'readme-generator', 'vanilla-js'],
     status: 'active',
   },
+
   {
+    name: 'Ayvan',
+    title: 'Ayvan',
+    fa: 'موتور CAD و نقشه‌کشی بومی Rust برای معماری ساختمان؛ تمرکز بر فرمت‌های باز (DXF، IFC)، هندسه‌ی دقیق و هسته‌ی سبک و سریع برای لینوکس. مخزن هنوز خالی است.',
+    en: 'A Rust-native CAD and drafting engine for building architecture: open formats first (DXF, IFC), precise geometry and a lean, fast core for Linux. The repository is still empty.',
+    language: '—',
+    category: 'tools',
+    url: gh('Ayvan'),
+    status: 'placeholder',
+  },  {
     name: 'AtelegramPostCreator',
     title: 'Telegram Post Studio',
     fa: 'استودیوی دوزبانه‌ی ساخت پست تلگرام با قالب، تصاویر، پیش‌نمایش واقعی و خروجی متنی یا PNG؛ کاملاً سمت مرورگر.',
@@ -301,7 +311,19 @@ export const repos: Repo[] = [
     topics: ['habit-tracker', 'productivity', 'react', 'typescript', 'vite'],
     status: 'active',
   },
+
   {
+    name: 'Lust',
+    title: 'LUST — Laravel Rust platform',
+    fa: 'پلتفرم مدرن و پرسرعت وب مبتنی بر Laravel Rust؛ بک‌اند کاملاً async در Rust و فرانت‌اند Inertia + React + TypeScript با Tailwind.',
+    en: 'A modern high-performance web application platform built on Laravel Rust: fully asynchronous Rust backend (Axum + Tokio) with an Inertia + React + TypeScript + Tailwind frontend.',
+    language: 'Rust',
+    category: 'web',
+    url: gh('Lust'),
+    stack: ['Rust', 'Laravel Rust', 'Axum', 'Tokio', 'Inertia', 'React', 'TypeScript', 'Tailwind CSS'],
+    topics: ['rust', 'laravel-rust', 'axum', 'inertia', 'react'],
+    status: 'wip',
+  },  {
     name: 'makefun-getting-started',
     title: 'make.fun Getting Started',
     fa: 'راهنمای قدم‌به‌قدم استفاده از ایجنت برنامه‌نویس برای پیدا کردن، انجام و ارسال bounty در make.fun.',
@@ -313,7 +335,18 @@ export const repos: Repo[] = [
     topics: ['ai-agents', 'bounties', 'makefun'],
     status: 'sample',
   },
+
   {
+    name: 'MadarForge',
+    title: 'MadarForge',
+    fa: 'میزکار مهندسی متن‌باز برای توسعه‌ی AVR روی لینوکس؛ ساخت با avr-gcc، مدل شماتیک با بررسی قواعد الکتریکی و شبیه‌سازی واقعی فریم‌ور با simavr.',
+    en: 'An open engineering workbench for AVR development on Linux: avr-gcc builds, a real schematic model with electrical rule checking and true firmware simulation through simavr.',
+    language: 'Rust',
+    category: 'tools',
+    url: gh('MadarForge'),
+    stack: ['Rust', 'avr-gcc', 'simavr', 'GTK'],
+    status: 'wip',
+  },  {
     name: 'markdown-studio',
     title: 'Markdown Studio',
     fa: 'ویرایشگر Markdown با پیش‌نمایش sanitize‌شده، outline، آمار متن، سه چیدمان و خروجی Markdown یا HTML.',
@@ -534,7 +567,18 @@ export const repos: Repo[] = [
     featured: true,
     status: 'active',
   },
+
   {
+    name: 'Veyra',
+    title: 'Veyra',
+    fa: 'کلاینت زنجیره‌ی شبکه با یک مسیر کنترل‌شده به اینترنت برای لینوکس و ویندوز؛ پروژه‌ی Rust در مراحل اولیه با رابط Dioxus.',
+    en: 'A Linux and Windows network-chaining client providing one controlled path to the internet; an early-stage Rust project with a planned Dioxus desktop UI.',
+    language: 'Rust',
+    category: 'desktop',
+    url: gh('Veyra'),
+    stack: ['Rust', 'Dioxus'],
+    status: 'wip',
+  },  {
     name: 'weather-dashboard',
     title: 'Weather Dashboard',
     fa: 'داشبورد آب‌وهوا با جست‌وجوی جهانی، وضعیت فعلی، نمودار ۲۴ ساعته و پیش‌بینی هفت‌روزه از Open-Meteo.',

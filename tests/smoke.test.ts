@@ -62,7 +62,7 @@ describe('rendered portfolio', () => {
 
   it('shows every repository in the archive', () => {
     expect(document.querySelectorAll('.repo-row').length).toBe(12);
-    expect(document.querySelector('#repo-count')?.textContent).toBe('۴۴ مخزن / ۴۴');
+    expect(document.querySelector('#repo-count')?.textContent).toBe('۴۸ مخزن / ۴۸');
   });
 
   it('renders all eight featured projects with working detail buttons', () => {
@@ -112,11 +112,11 @@ describe('rendered portfolio', () => {
   });
 
   it('keeps the catalogue and the copy in sync', () => {
-    expect(repos.length).toBe(44);
-    expect(profile.repoCount).toBe(44);
-    expect(profile.originalCount).toBe(42);
+    expect(repos.length).toBe(48);
+    expect(profile.repoCount).toBe(48);
+    expect(profile.originalCount).toBe(46);
     expect(profile.liveCount).toBe(19);
-    expect(new Set(repos.map((repo) => repo.name)).size).toBe(44);
+    expect(new Set(repos.map((repo) => repo.name)).size).toBe(48);
     for (const repo of repos) {
       expect(repo.fa.length, repo.name).toBeGreaterThan(20);
       expect(repo.en.length, repo.name).toBeGreaterThan(20);
@@ -166,7 +166,8 @@ describe('rendered portfolio', () => {
   it('deploys the Worker from CI (no Pages commands left)', () => {
     const workflow = readFileSync(join(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
     expect(workflow).not.toContain('pages deploy');
-    expect(workflow).toContain('cloudflare/wrangler-action@v3');
+    // The workflow pins wrangler-action by commit SHA with a `# v3` comment.
+    expect(workflow).toMatch(/cloudflare\/wrangler-action@[0-9a-f]{40} # v3/);
     expect(workflow).toContain('command: deploy');
     expect(workflow).toContain('npm run check:worker');
   });
