@@ -166,7 +166,8 @@ describe('rendered portfolio', () => {
   it('deploys the Worker from CI (no Pages commands left)', () => {
     const workflow = readFileSync(join(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
     expect(workflow).not.toContain('pages deploy');
-    expect(workflow).toContain('cloudflare/wrangler-action@v3');
+    // The workflow pins wrangler-action by commit SHA with a `# v3` comment.
+    expect(workflow).toMatch(/cloudflare\/wrangler-action@[0-9a-f]{40} # v3/);
     expect(workflow).toContain('command: deploy');
     expect(workflow).toContain('npm run check:worker');
   });
